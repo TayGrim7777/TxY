@@ -1,242 +1,252 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TxYLearning — Admin Command Center</title>
+  <title>TxYLearning — คู่มือเรียนรู้ AI ครบทุกสายงาน & บททดสอบ</title>
+  <meta name="description" content="คู่มือเรียนรู้ AI ฉบับแปลไทย รวมแหล่ง GitHub ระดับโลก ครอบคลุมพื้นฐาน AI, ทำเว็บ, ทำคลิป, ทำเกม Unreal / Roblox / เว็บ / มือถือ พร้อมพจนานุกรมคำศัพท์และบททดสอบครบชุด" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <canvas id="admin-canvas" aria-hidden="true"></canvas>
-  <div class="ambient-orb orb-1" aria-hidden="true"></div>
-  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <!-- Animated Editorial Particle Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
+  <!-- Custom Mouse Cursor -->
   <div id="cursor-dot" aria-hidden="true"></div>
   <div id="cursor-ring" aria-hidden="true"></div>
 
-  <!-- Admin PIN Lock Screen -->
-  <div id="pin-lock-overlay" class="pin-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-title">
-    <div class="pin-card" id="pin-card">
-      <div class="brand-emblem" style="margin:0 auto 1rem;">⌘</div>
-      <p class="topbar-eyebrow" style="margin-bottom:0.3rem;">TXYLEARNING · ADMIN ACCESS</p>
-      <h2 id="pin-title" class="pin-title">กรอกรหัสผ่าน 4 หลัก</h2>
-      <p class="pin-sub">เฉพาะผู้ดูแลระบบเท่านั้น</p>
+  <!-- Reading Progress Bar -->
+  <div id="reading-progress" aria-hidden="true"></div>
 
-      <div class="pin-dots" id="pin-dots" aria-hidden="true">
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
+  <!-- Top Editorial Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" data-interactive>
+        <span class="brand-mark">TxY</span>
+        <span class="brand-text">TxYLearning</span>
+      </a>
+
+      <nav class="main-nav" aria-label="เมนูหลัก">
+        <a href="#tracks" class="nav-link" data-interactive>เส้นทางการเรียน</a>
+        <a href="#roadmap" class="nav-link" data-interactive>แผน 4 เฟส</a>
+        <a href="#glossary" class="nav-link" data-interactive>พจนานุกรม</a>
+        <a href="#quiz" class="nav-link nav-link-accent" data-interactive>บททดสอบ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="user-badge-btn" class="user-pill" type="button" title="ข้อมูลผู้เรียน" data-interactive>
+          <span class="user-dot"></span>
+          <span id="user-badge-text">เข้าสู่ระบบ / ชื่อ</span>
+        </button>
+        <a href="admin/index.html" class="icon-btn" title="เปิดหน้าหลังบ้าน (Admin Dashboard)" aria-label="เปิดหน้าหลังบ้าน" data-interactive>⌘</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="สลับโหมดสว่าง/มืด" title="สลับโหมดสว่าง/มืด" data-interactive>
+          <span class="theme-icon" id="theme-icon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-meta">
+        <span class="pill">ฉบับแปลไทย</span>
+        <span class="meta-sep">/</span>
+        <span class="mono-note">GitHub & Global Resources · 2026 Edition</span>
       </div>
 
-      <p id="pin-error" class="pin-error" aria-live="polite"></p>
+      <h1 class="hero-title">
+        เรียนรู้ <em>AI</em> แบบจริงจัง<br />
+        ครบทุกสายงานในที่เดียว
+      </h1>
 
-      <div class="pin-keypad">
-        <button class="pin-key" data-key="1" type="button" data-interactive>1</button>
-        <button class="pin-key" data-key="2" type="button" data-interactive>2</button>
-        <button class="pin-key" data-key="3" type="button" data-interactive>3</button>
-        <button class="pin-key" data-key="4" type="button" data-interactive>4</button>
-        <button class="pin-key" data-key="5" type="button" data-interactive>5</button>
-        <button class="pin-key" data-key="6" type="button" data-interactive>6</button>
-        <button class="pin-key" data-key="7" type="button" data-interactive>7</button>
-        <button class="pin-key" data-key="8" type="button" data-interactive>8</button>
-        <button class="pin-key" data-key="9" type="button" data-interactive>9</button>
-        <button class="pin-key pin-key-muted" data-key="clear" type="button" data-interactive>C</button>
-        <button class="pin-key" data-key="0" type="button" data-interactive>0</button>
-        <button class="pin-key pin-key-muted" data-key="back" type="button" data-interactive>⌫</button>
+      <p class="hero-subtitle">
+        คู่มืออ่านสบายตาที่รวบรวมแหล่งเรียนรู้ภาษาอังกฤษและคลัง GitHub ระดับโลก มาแปลสรุปเป็นไทย
+        ตั้งแต่พื้นฐาน AI, ทำเว็บ, ทำคลิป ไปจนถึงทำเกม Unreal, Roblox, เว็บ และแอปมือถือ
+        พร้อมพจนานุกรมคำศัพท์และบททดสอบเก็บสถิติในเครื่อง
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#tracks" class="btn btn-primary" data-interactive>เริ่มอ่านเนื้อหา</a>
+        <a href="#quiz" class="btn btn-outline" data-interactive>ทำบททดสอบทันที</a>
       </div>
 
-      <a href="../index.html" class="pin-back-link" data-interactive>← กลับไปหน้า TxYLearning</a>
+      <!-- Quick Live Stats Strip -->
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat-cell">
+          <span class="stat-num" id="stat-read-count">0/4</span>
+          <span class="stat-label">สายงานที่อ่านจบแล้ว</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num" id="stat-terms-count">0</span>
+          <span class="stat-label">คำศัพท์ที่จำได้แล้ว</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num" id="stat-quiz-acc">0%</span>
+          <span class="stat-label">ความแม่นยำบททดสอบ</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num" id="stat-quiz-total">0</span>
+          <span class="stat-label">ข้อที่เคยทำทั้งหมด</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="editorial-rule container"></div>
+
+    <!-- Learning Tracks Reading Section -->
+    <section id="tracks" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 — READING ROOM</p>
+          <h2 class="section-title">เลือกสายงานที่อยากศึกษา</h2>
+        </div>
+        <p class="section-desc">
+          กดเลือกแท็บด้านล่างเพื่ออ่านคอร์สฟรี เอกสารทางการ และคลัง GitHub แนะนำของแต่ละสายงาน
+          สามารถกดติ๊ก "อ่านจบสายนี้แล้ว" เพื่อติดตามความคืบหน้าได้
+        </p>
+      </div>
+
+      <!-- Track Filter Tabs -->
+      <div class="track-tabs" role="tablist" aria-label="สายงาน AI">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-track="foundations" data-interactive>
+          <span class="tab-num">01</span> พื้นฐาน AI & Agents
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-track="web" data-interactive>
+          <span class="tab-num">02</span> ทำเว็บ & AI Coding
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-track="video" data-interactive>
+          <span class="tab-num">03</span> ทำคลิป & วิดีโอ
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-track="games" data-interactive>
+          <span class="tab-num">04</span> ทำเกม & แอปมือถือ
+        </button>
+      </div>
+
+      <!-- Dynamic Track Content -->
+      <article id="track-content" class="track-article" aria-live="polite"></article>
+    </section>
+
+    <div class="editorial-rule container"></div>
+
+    <!-- 4-Phase Roadmap -->
+    <section id="roadmap" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 — STUDY PLAN</p>
+          <h2 class="section-title">แผนการเรียนจริงจัง 4 เฟส</h2>
+        </div>
+        <p class="section-desc">
+          ลำดับการเรียนที่แนะนำสำหรับคนที่อยากเก่งแบบลงมือทำจริง ไม่หลงทางกลางกองข้อมูล
+        </p>
+      </div>
+      <div id="roadmap-grid" class="roadmap-grid"></div>
+    </section>
+
+    <div class="editorial-rule container"></div>
+
+    <!-- Glossary Section -->
+    <section id="glossary" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 — GLOSSARY</p>
+          <h2 class="section-title">พจนานุกรมคำศัพท์เฉพาะทาง</h2>
+        </div>
+        <p class="section-desc">
+          ค้นหาคำศัพท์เทคนิคของทุกสายงาน พร้อมคำแปลภาษาไทยแบบเข้าใจง่าย
+          กด "จำได้แล้ว" เพื่อบันทึกความคืบหน้าไว้ในเครื่อง
+        </p>
+      </div>
+
+      <div class="glossary-controls">
+        <div class="search-wrap">
+          <input id="glossary-search" type="search" placeholder="ค้นหาคำศัพท์ เช่น RAG, NavMesh, ComfyUI, MCP..." autocomplete="off" data-interactive />
+        </div>
+        <div class="chip-row" id="glossary-filters">
+          <button class="chip active" data-filter="all" data-interactive>ทั้งหมด</button>
+          <button class="chip" data-filter="foundations" data-interactive>พื้นฐาน AI</button>
+          <button class="chip" data-filter="web" data-interactive>ทำเว็บ</button>
+          <button class="chip" data-filter="video" data-interactive>ทำคลิป</button>
+          <button class="chip" data-filter="games" data-interactive>เกม & แอป</button>
+        </div>
+      </div>
+
+      <div id="glossary-list" class="glossary-list"></div>
+    </section>
+
+    <div class="editorial-rule container"></div>
+
+    <!-- Quiz Studio Section -->
+    <section id="quiz" class="section container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">04 — ASSESSMENT STUDIO</p>
+          <h2 class="section-title">บททดสอบความเข้าใจ</h2>
+        </div>
+        <p class="section-desc">
+          ครบทั้งแบบปรนัยพร้อมคำอธิบาย เกมจับคู่คำศัพท์ และหน้าสรุปสถิติที่บันทึกไว้ในเครื่องของคุณอัตโนมัติ
+        </p>
+      </div>
+
+      <!-- Quiz Mode Switcher -->
+      <div class="quiz-mode-bar" role="tablist">
+        <button class="mode-btn active" data-mode="mcq" data-interactive>แบบปรนัย (เลือกตอบ)</button>
+        <button class="mode-btn" data-mode="match" data-interactive>เกมจับคู่คำศัพท์</button>
+        <button class="mode-btn" data-mode="stats" data-interactive>สรุปคะแนน & สถิติ</button>
+      </div>
+
+      <!-- Panel 1: Multiple Choice Quiz -->
+      <div id="quiz-panel-mcq" class="quiz-panel active"></div>
+
+      <!-- Panel 2: Term Matching Game -->
+      <div id="quiz-panel-match" class="quiz-panel"></div>
+
+      <!-- Panel 3: Local Stats Dashboard -->
+      <div id="quiz-panel-stats" class="quiz-panel"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">TxYLearning</p>
+        <p class="footer-note">ข้อมูลความคืบหน้าและคะแนนทั้งหมดถูกบันทึกไว้ในเบราว์เซอร์ของคุณ (localStorage)</p>
+      </div>
+      <div class="footer-right">
+        <a href="#top" class="footer-link" data-interactive>กลับขึ้นด้านบน ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Name + Email Profile Modal (No Password Required) -->
+  <div id="auth-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-card">
+      <button id="auth-close" class="modal-close" type="button" aria-label="ปิดหน้าต่าง" data-interactive>×</button>
+      <p class="eyebrow" style="margin-bottom:0.35rem;">LEARNER PROFILE</p>
+      <h2 id="auth-title" class="modal-title">ลงชื่อเข้าเรียน</h2>
+      <p class="modal-desc">ใส่แค่ <strong>ชื่อ</strong> และ <strong>อีเมล</strong> (ไม่ต้องใช้รหัสผ่าน) เพื่อบันทึกคะแนนและความคืบหน้าของคุณไปยังหน้าหลังบ้าน</p>
+      <form id="auth-form" class="auth-form">
+        <label class="field-label">
+          <span>ชื่อที่ใช้แสดง</span>
+          <input id="auth-name" type="text" placeholder="เช่น บีม, ต้นกล้า, Beam" required maxlength="60" data-interactive />
+        </label>
+        <label class="field-label">
+          <span>อีเมล</span>
+          <input id="auth-email" type="email" placeholder="example@gmail.com" required maxlength="100" data-interactive />
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.4rem;" data-interactive>บันทึกและเริ่มเรียนเลย →</button>
+      </form>
+      <div class="modal-footer-row">
+        <button id="auth-guest" class="text-link-btn" type="button" data-interactive>ข้ามไปก่อน (ไม่ระบุชื่อ)</button>
+        <button id="auth-logout" class="text-link-btn danger" type="button" style="display:none;" data-interactive>สลับบัญชีผู้ใช้</button>
+      </div>
     </div>
   </div>
 
-  <div class="app-shell">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-emblem">⌘</div>
-        <div>
-          <div class="brand-name">TxYLearning</div>
-          <div class="brand-sub">Admin Command Center</div>
-        </div>
-      </div>
-
-      <nav class="side-nav" aria-label="เมนูหลังบ้าน">
-        <button class="side-link active" data-view="overview" type="button" data-interactive>
-          <span class="nav-glyph">◈</span> ภาพรวมระบบ
-        </button>
-        <button class="side-link" data-view="learners" type="button" data-interactive>
-          <span class="nav-glyph">◎</span> รายชื่อผู้เรียน
-        </button>
-        <button class="side-link" data-view="leaderboard" type="button" data-interactive>
-          <span class="nav-glyph">◆</span> อันดับคะแนน
-        </button>
-        <button class="side-link" data-view="activity" type="button" data-interactive>
-          <span class="nav-glyph">◌</span> กิจกรรมล่าสุด
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <button id="btn-lock-admin" class="back-site-btn" type="button" style="background:transparent;cursor:pointer;" data-interactive>🔒 ล็อกหน้า Admin</button>
-        <a href="../index.html" class="back-site-btn" data-interactive>← กลับหน้าหลัก TxYLearning</a>
-        <div class="sync-status">
-          <span class="pulse-dot"></span>
-          <span>เชื่อมฐานข้อมูลในเครื่องสด</span>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main-area">
-      <header class="topbar">
-        <div>
-          <p class="topbar-eyebrow">BACK-OFFICE ANALYTICS</p>
-          <h1 id="view-title" class="topbar-title">ภาพรวมผู้เรียนทั้งหมด</h1>
-        </div>
-        <div class="topbar-actions">
-          <button id="btn-seed" class="btn btn-glass" type="button" data-interactive>✨ เพิ่มข้อมูลตัวอย่าง</button>
-          <button id="btn-export-csv" class="btn btn-amber" type="button" data-interactive>↓ Export CSV</button>
-        </div>
-      </header>
-
-      <!-- View 1: Overview -->
-      <section id="view-overview" class="view-panel active">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label">ผู้เรียนที่ลงชื่อทั้งหมด</div>
-            <div class="kpi-value" id="kpi-users">0</div>
-            <div class="kpi-foot" id="kpi-users-foot">รอข้อมูลผู้เรียน</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">จำนวนข้อที่ทำทั้งหมด</div>
-            <div class="kpi-value" id="kpi-answered">0</div>
-            <div class="kpi-foot">นับรวมทุกหมวดหมู่</div>
-          </div>
-          <div class="kpi-card accent">
-            <div class="kpi-label">ความแม่นยำเฉลี่ย</div>
-            <div class="kpi-value" id="kpi-accuracy">0%</div>
-            <div class="kpi-foot" id="kpi-acc-foot">จากข้อสอบปรนัยทั้งหมด</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">คำศัพท์ที่จำได้รวม</div>
-            <div class="kpi-value" id="kpi-terms">0</div>
-            <div class="kpi-foot" id="kpi-tracks-foot">อ่านจบ 0 สายงาน</div>
-          </div>
-        </div>
-
-        <div class="charts-grid">
-          <div class="glass-panel chart-card">
-            <div class="panel-head">
-              <div>
-                <h3>ความแม่นยำแยกตามสายงาน</h3>
-                <p>เปรียบเทียบคะแนนเฉลี่ยของผู้เรียนทั้ง 4 สาย</p>
-              </div>
-              <span class="badge-mono">LIVE BAR</span>
-            </div>
-            <div class="canvas-wrap">
-              <canvas id="bar-chart" width="600" height="260"></canvas>
-            </div>
-          </div>
-
-          <div class="glass-panel chart-card">
-            <div class="panel-head">
-              <div>
-                <h3>สัดส่วนการตอบคำถาม</h3>
-                <p>ตอบถูกเทียบกับตอบผิดรวมทั้งหมด</p>
-              </div>
-              <span class="badge-mono">ACCURACY</span>
-            </div>
-            <div class="donut-wrap">
-              <canvas id="donut-chart" width="220" height="220"></canvas>
-              <div class="donut-legend" id="donut-legend"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-panel">
-          <div class="panel-head">
-            <div>
-              <h3>ผู้เรียนล่าสุด</h3>
-              <p>อัปเดตอัตโนมัติเมื่อมีการลงชื่อหรือทำบททดสอบจากหน้าเว็บหลัก</p>
-            </div>
-            <button class="text-btn" id="jump-learners" type="button" data-interactive>ดูทั้งหมด →</button>
-          </div>
-          <div id="overview-recent-table"></div>
-        </div>
-      </section>
-
-      <!-- View 2: Learners Table -->
-      <section id="view-learners" class="view-panel">
-        <div class="glass-panel">
-          <div class="table-toolbar">
-            <input id="learner-search" class="search-input" type="search" placeholder="ค้นหาชื่อหรืออีเมลผู้เรียน..." autocomplete="off" data-interactive />
-            <div class="toolbar-right">
-              <select id="learner-sort" class="select-input" data-interactive>
-                <option value="recent">เรียงตามใช้งานล่าสุด</option>
-                <option value="accuracy">เรียงตามความแม่นยำสูงสุด</option>
-                <option value="answered">เรียงตามจำนวนข้อที่ทำ</option>
-                <option value="terms">เรียงตามคำศัพท์ที่จำได้</option>
-              </select>
-              <button id="btn-export-json" class="btn btn-glass btn-sm" type="button" data-interactive>Backup JSON</button>
-              <label class="btn btn-glass btn-sm" style="cursor:pointer;" data-interactive>
-                Import JSON
-                <input id="input-import-json" type="file" accept="application/json" hidden />
-              </label>
-              <button id="btn-clear-db" class="btn btn-danger btn-sm" type="button" data-interactive>ล้างข้อมูล</button>
-            </div>
-          </div>
-          <div id="learners-table-wrap"></div>
-        </div>
-      </section>
-
-      <!-- View 3: Leaderboard -->
-      <section id="view-leaderboard" class="view-panel">
-        <div id="podium-grid" class="podium-grid"></div>
-        <div class="glass-panel">
-          <div class="panel-head">
-            <div>
-              <h3>ตารางอันดับคะแนนทั้งหมด</h3>
-              <p>คำนวณคะแนนรวมจากความแม่นยำ จำนวนข้อที่ทำ คำศัพท์ที่จำได้ และสายงานที่อ่านจบ</p>
-            </div>
-          </div>
-          <div id="leaderboard-table"></div>
-        </div>
-      </section>
-
-      <!-- View 4: Activity Feed -->
-      <section id="view-activity" class="view-panel">
-        <div class="glass-panel">
-          <div class="panel-head">
-            <div>
-              <h3>ประวัติกิจกรรมผู้เรียน (Activity Log)</h3>
-              <p>บันทึกทุกเหตุการณ์ตั้งแต่ลงชื่อ อ่านจบสายงาน จำคำศัพท์ ไปจนถึงคะแนนบททดสอบ</p>
-            </div>
-            <span class="badge-mono" id="activity-count">0 EVENTS</span>
-          </div>
-          <div id="activity-list" class="activity-list"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Slide-over Detail Drawer -->
-  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true">
-    <aside class="detail-drawer" role="dialog" aria-modal="true">
-      <div class="drawer-head">
-        <div>
-          <p class="topbar-eyebrow" style="margin:0;">LEARNER PROFILE</p>
-          <h2 id="drawer-name" style="margin:0.2rem 0 0;font-family:var(--font-display);">—</h2>
-          <p id="drawer-email" style="margin:0.15rem 0 0;color:var(--muted);font-family:var(--font-mono);font-size:0.84rem;">—</p>
-        </div>
-        <button id="drawer-close" class="close-btn" type="button" data-interactive>×</button>
-      </div>
-      <div id="drawer-body" class="drawer-body"></div>
-    </aside>
-  </div>
-
-  <script src="admin.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
